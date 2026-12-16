@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/284b0d78-12c6-4300-ab39-5430435d63c4
-
 # MuJoCo Robot Arm Simulation
 
 **Learning to open a drawer, place an object inside, and close it from demonstrations.**
@@ -12,7 +8,7 @@ An XAI506 Deep Learning imitation-learning course project using a simulated ROBO
 
 ## Simulation Demo
 
-https://github.com/user-attachments/assets/d1ff6e71-f912-4666-b0b3-9ca4dc254f75
+https://github.com/user-attachments/assets/284b0d78-12c6-4300-ab39-5430435d63c4
 
 [Watch / download the MP4](media/successful-rollout.mp4) · [Demo evaluation record](docs/demo-result.json)
 
