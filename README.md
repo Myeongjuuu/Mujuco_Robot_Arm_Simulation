@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/284b0d78-12c6-4300-ab39-5430435d63c4
+
 # MuJoCo Robot Arm Simulation
 
 **Learning to open a drawer, place an object inside, and close it from demonstrations.**
