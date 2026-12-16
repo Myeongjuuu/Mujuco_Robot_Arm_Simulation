@@ -6,13 +6,13 @@
 
 An XAI506 Deep Learning imitation-learning course project using a simulated ROBOTIS OpenMANIPULATOR-Y arm in MuJoCo. A pretrained residual MLP predicts short chunks of joint commands from the robot state and object poses. The repository includes the model, simulation assets, and a command-line evaluator.
 
-## Successful simulation
+## Simulation Demo
 
-![The trained robot opens the top drawer, places the block inside, and closes the drawer.](media/successful-rollout.gif)
+https://github.com/user-attachments/assets/d1ff6e71-f912-4666-b0b3-9ca4dc254f75
 
 [Watch / download the MP4](media/successful-rollout.mp4) · [Demo evaluation record](docs/demo-result.json)
 
-This is an actual rollout of the included model, not a prerecorded demonstration replay. Seed `0` completes the task in approximately **9.5 simulated seconds**. The GIF plays automatically on GitHub; the MP4 provides a downloadable video.
+This is an actual rollout of the included model, not a prerecorded demonstration replay. Seed `0` completes the task in approximately **9.5 simulated seconds**. Use the video controls to play, pause, seek, or replay the simulation. The MP4 is also available for download.
 
 ## What the model does
 
