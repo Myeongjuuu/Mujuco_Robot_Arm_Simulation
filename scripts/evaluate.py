@@ -17,6 +17,8 @@ def main():
     parser.add_argument('--episodes', type=int, default=1)
     parser.add_argument('--seed', type=int, default=0, help='First seed; successive episodes increment it.')
     parser.add_argument('--seconds', type=float, default=30, help='Maximum simulated seconds per episode.')
+    parser.add_argument('--close-tolerance', type=float, default=0.001, help='Maximum remaining drawer opening in metres.')
+    parser.add_argument('--hold-seconds', type=float, default=1.0, help='Require full closure and target placement for this long.')
     parser.add_argument('--device', choices=['auto', 'cpu', 'cuda'], default='auto')
     parser.add_argument('--viewer', action='store_true', help='Open an interactive MuJoCo viewer.')
     parser.add_argument('--record', type=Path, help='Record the first episode as MP4.')
@@ -25,6 +27,8 @@ def main():
     args = parser.parse_args()
     if args.episodes < 1 or args.seconds < 0.05:
         parser.error('--episodes must be positive and --seconds must be at least 0.05')
+    if args.close_tolerance < 0 or args.hold_seconds < 0:
+        parser.error('--close-tolerance and --hold-seconds must be nonnegative')
     # EGL allows recording on Linux/WSL without a visible desktop.
     if sys.platform.startswith('linux') and not args.viewer:
         os.environ.setdefault('MUJOCO_GL', 'egl')
@@ -60,6 +64,7 @@ def main():
             env.reset(seed=seed)
             policy.reset()
             opened = placed = success = False
+            closed_steps = 0
             frames = []
             start = time.monotonic()
             if index == 0 and (args.record or args.gif):
@@ -93,7 +98,11 @@ def main():
                 placed |= opened and bool(env.success_checker.is_on('top_site_box_1', 'top_region_wooden_cabinet'))
                 closed = bool(cabinet.check_range(region='top', condition='close'))
                 final_condition = bool(env.check_success())
-                success = opened and placed and final_condition
+                drawer_position = float(env.env.get_qpos_joint('wooden_cabinet_top_level')[0])
+                fully_closed = drawer_position >= -args.close_tolerance
+                complete = opened and placed and final_condition and fully_closed
+                closed_steps = closed_steps + 1 if complete else 0
+                success = complete and closed_steps >= max(1, round(args.hold_seconds * 20))
                 if renderer is not None and (step % 2 == 0 or success):
                     renderer.update_scene(env.env.data, camera=camera)
                     frames.append(renderer.render().copy())
@@ -106,7 +115,9 @@ def main():
                     break
             result = dict(seed=seed, success=bool(success), drawer_opened=bool(opened),
                           object_placed_after_open=bool(placed), drawer_closed_at_end=closed,
-                          original_final_condition=final_condition, steps=step + 1,
+                          original_final_condition=final_condition, drawer_fully_closed=fully_closed,
+                          drawer_joint_position_m=drawer_position, remaining_opening_m=max(0.0, -drawer_position),
+                          closed_hold_seconds=closed_steps / 20, steps=step + 1,
                           simulation_seconds=float(env.env.data.time), wall_seconds=round(time.monotonic() - start, 2))
             episodes.append(result)
             print('EPISODE ' + json.dumps(result), flush=True)
@@ -123,7 +134,7 @@ def main():
                     images = [Image.fromarray(frame).quantize(colors=128, dither=Image.Dither.NONE) for frame in frames]
                     images[0].save(args.gif, save_all=True, append_images=images[1:], duration=100, loop=0, optimize=True, disposal=2)
         report = {
-            'settings': {'episodes': args.episodes, 'first_seed': args.seed, 'seconds': args.seconds, 'control_hz': 20},
+            'settings': {'episodes': args.episodes, 'first_seed': args.seed, 'seconds': args.seconds, 'control_hz': 20, 'close_tolerance_m': args.close_tolerance, 'hold_seconds': args.hold_seconds},
             'runtime': {'python': platform.python_version(), 'torch': torch.__version__, 'mujoco': mujoco.__version__, 'device': str(policy.device)},
             'summary': {'successes': sum(e['success'] for e in episodes), 'episodes': len(episodes)},
             'episodes': episodes,

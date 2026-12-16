@@ -12,7 +12,7 @@ https://github.com/user-attachments/assets/284b0d78-12c6-4300-ab39-5430435d63c4
 
 [Watch / download the MP4](media/successful-rollout.mp4) · [Demo evaluation record](docs/demo-result.json)
 
-This is an actual rollout of the included model, not a prerecorded demonstration replay. Seed `0` completes the task in approximately **9.5 simulated seconds**. Use the video controls to play, pause, seek, or replay the simulation. The MP4 is also available for download.
+This is an actual rollout of the included model, not a prerecorded demonstration replay. Seed `0` completes the task in approximately **10.55 simulated seconds**. Recording continues until the drawer is fully closed (remaining opening ≤ 1 mm) with the object inside for one second. Use the video controls to play, pause, seek, or replay the simulation. The MP4 is also available for download.
 
 ## What the model does
 

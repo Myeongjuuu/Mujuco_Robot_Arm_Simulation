@@ -2,14 +2,16 @@
   "settings": {
     "episodes": 1,
     "first_seed": 0,
-    "seconds": 30,
-    "control_hz": 20
+    "seconds": 30.0,
+    "control_hz": 20,
+    "close_tolerance_m": 0.001,
+    "hold_seconds": 1.0
   },
   "runtime": {
     "python": "3.11.17",
     "torch": "2.6.0+cu124",
     "mujoco": "3.2.1",
-    "device": "cuda"
+    "device": "cpu"
   },
   "summary": {
     "successes": 1,
@@ -23,9 +25,13 @@
       "object_placed_after_open": true,
       "drawer_closed_at_end": true,
       "original_final_condition": true,
-      "steps": 190,
-      "simulation_seconds": 9.499999999999842,
-      "wall_seconds": 8.76
+      "drawer_fully_closed": true,
+      "drawer_joint_position_m": 0.0016507531894773694,
+      "remaining_opening_m": 0.0,
+      "closed_hold_seconds": 1.0,
+      "steps": 211,
+      "simulation_seconds": 10.550000000000193,
+      "wall_seconds": 7.55
     }
   ]
 }
