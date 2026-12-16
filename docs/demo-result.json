@@ -1,0 +1,31 @@
+{
+  "settings": {
+    "episodes": 1,
+    "first_seed": 0,
+    "seconds": 30,
+    "control_hz": 20
+  },
+  "runtime": {
+    "python": "3.11.17",
+    "torch": "2.6.0+cu124",
+    "mujoco": "3.2.1",
+    "device": "cuda"
+  },
+  "summary": {
+    "successes": 1,
+    "episodes": 1
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "success": true,
+      "drawer_opened": true,
+      "object_placed_after_open": true,
+      "drawer_closed_at_end": true,
+      "original_final_condition": true,
+      "steps": 190,
+      "simulation_seconds": 9.499999999999842,
+      "wall_seconds": 8.76
+    }
+  ]
+}

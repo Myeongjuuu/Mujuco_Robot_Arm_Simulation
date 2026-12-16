@@ -1,0 +1,12 @@
+# Python 3.11. Minimal pretrained simulation runtime; no dataset download required.
+torch==2.6.0
+mujoco==3.2.1
+numpy>=1.26,<3
+scipy>=1.11,<2
+matplotlib>=3.8,<4
+Pillow>=10,<14
+opencv-python-headless>=4.10,<6
+glfw>=2.7,<3
+PyOpenGL>=3.1,<5
+imageio>=2.34,<3
+imageio-ffmpeg>=0.5,<1

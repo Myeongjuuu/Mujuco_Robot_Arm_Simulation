@@ -1,0 +1,17 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.obj text eol=lf
+*.mtl text eol=lf
+*.urdf text eol=lf
+*.ipynb text eol=lf
+*.gif binary
+*.mp4 binary
+*.pt binary
+*.safetensors binary
+*.stl binary
+*.STL binary
+*.png binary
+*.jpg binary
