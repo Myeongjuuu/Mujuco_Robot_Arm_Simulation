@@ -4,7 +4,7 @@
 
 **English** · [한국어](README.ko.md)
 
-An XAI506 Deep Learning imitation-learning course project using a simulated ROBOTIS OpenMANIPULATOR-Y arm in MuJoCo. A pretrained residual MLP predicts short chunks of joint commands from the robot state and object poses. The repository includes the model, simulation assets, and a command-line evaluator.
+An imitation learning project for the XAI506 Deep Learning course, using a simulated ROBOTIS OpenMANIPULATOR-Y robotic arm in MuJoCo. A pretrained residual MLP predicts short chunks of joint commands from the robot state and object poses. The repository includes the model, simulation assets, and a command-line evaluator.
 
 ## Simulation Demo
 
